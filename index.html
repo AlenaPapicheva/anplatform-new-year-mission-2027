@@ -1,0 +1,1272 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Новогодняя миссия: 2027</title>
+
+<style>
+:root {
+  --navy: #07152e;
+  --gold: #e8c879;
+  --cream: #fff5dc;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: Arial, sans-serif;
+  color: var(--cream);
+  background:
+    radial-gradient(circle at 20% 10%, #1b3156 0, transparent 35%),
+    linear-gradient(180deg, #07152e, #0b1d39 55%, #07152e);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+.screen {
+  display: none;
+  min-height: 100vh;
+}
+
+.screen.active {
+  display: block;
+}
+
+section { padding: 75px 20px; }
+
+.section-title {
+  text-align: center;
+  font-family: Georgia, serif;
+  color: var(--gold);
+  font-size: clamp(28px, 5vw, 42px);
+  margin-bottom: 15px;
+}
+
+.section-subtitle {
+  text-align: center;
+  color: #d9e1ef;
+  max-width: 650px;
+  margin: 0 auto 40px;
+  line-height: 1.6;
+}
+
+.gold-button {
+  display: inline-block;
+  padding: 15px 30px;
+  border: 1px solid var(--gold);
+  border-radius: 30px;
+  background: linear-gradient(135deg, #f1d894, #c89e45);
+  color: #10203b;
+  font-weight: bold;
+  font-size: 16px;
+  cursor: pointer;
+  transition: 0.25s;
+  box-shadow: 0 5px 20px #0005;
+  text-decoration: none;
+}
+
+.gold-button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px #d5ae5866;
+}
+
+.gold-button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* ВЕРХНЯЯ ПАНЕЛЬ */
+
+.activity-top {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 14px max(20px, calc((100% - 1100px) / 2));
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  background: rgba(7, 21, 46, 0.88);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid #e8c87977;
+  box-shadow: 0 8px 25px #0004;
+}
+
+.activity-brand {
+  color: var(--gold);
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 2px;
+  text-align: right;
+}
+
+.activity-brand span {
+  color: var(--cream);
+}
+
+.back-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 12px 21px;
+  border: 1px solid var(--gold);
+  border-radius: 30px;
+  background: linear-gradient(135deg, #f1d894, #c89e45);
+  color: #10203b;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.25s;
+  box-shadow: 0 4px 16px #d5ae5833;
+}
+
+.back-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 7px 22px #d5ae5866;
+}
+
+@media (max-width: 600px) {
+  .activity-top { padding: 12px 14px; }
+  .activity-brand { font-size: 9px; letter-spacing: 1px; }
+  .back-button { padding: 10px 13px; font-size: 12px; }
+}
+
+/* СНЕЖИНКИ */
+
+#snow-container {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.snowflake {
+  position: absolute;
+  top: -20px;
+  color: white;
+  opacity: 0.65;
+  pointer-events: none;
+  animation: snowfall linear infinite;
+}
+
+@keyframes snowfall {
+  to { transform: translateY(110vh) rotate(360deg); }
+}
+
+/* ГЛАВНАЯ */
+
+.hero {
+  min-height: 650px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 60px 20px;
+  background:
+    linear-gradient(#07152e66, #07152ecc),
+    url("background.png") center/cover no-repeat;
+}
+
+.hero-content {
+  max-width: 850px;
+  position: relative;
+  z-index: 2;
+}
+
+.hero-label {
+  color: var(--gold);
+  letter-spacing: 4px;
+  font-size: 14px;
+  margin-bottom: 25px;
+}
+
+.hero h1 {
+  font-family: Georgia, serif;
+  font-size: clamp(42px, 8vw, 76px);
+  line-height: 1.1;
+  margin-bottom: 25px;
+}
+
+.hero p {
+  font-size: clamp(17px, 3vw, 22px);
+  line-height: 1.6;
+  margin: 0 auto 35px;
+  max-width: 650px;
+}
+
+/* КАРТОЧКИ */
+
+.missions {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.mission-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+
+.mission-card {
+  background: linear-gradient(145deg, #142b4d, #0b1b35);
+  border: 1px solid #d9b85e88;
+  border-radius: 22px;
+  padding: 30px 22px;
+  text-align: center;
+  transition: 0.3s;
+  box-shadow: 0 10px 30px #0003;
+}
+
+.mission-card:hover {
+  transform: translateY(-8px);
+  border-color: var(--gold);
+}
+
+.mission-image {
+  display: block;
+  width: 100%;
+  height: 170px;
+  object-fit: contain;
+  margin: 0 auto 18px;
+  border-radius: 14px;
+}
+
+.mission-card h3 {
+  color: var(--gold);
+  font-family: Georgia, serif;
+  font-size: 23px;
+  margin-bottom: 12px;
+}
+
+.mission-card p {
+  color: #d9e1ef;
+  line-height: 1.5;
+  margin-bottom: 20px;
+}
+
+.mission-card button {
+  display: inline-block;
+  color: var(--gold);
+  border: none;
+  border-bottom: 1px dashed var(--gold);
+  padding: 0 0 4px;
+  background: transparent;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+/* ВИКТОРИНА */
+
+#quiz { background: #091a34; }
+
+.quiz-card {
+  max-width: 720px;
+  margin: auto;
+  padding: 35px;
+  background: linear-gradient(145deg, #142b4d, #07152e);
+  border: 1px solid #e8c879;
+  border-radius: 20px;
+  box-shadow: 0 10px 30px #0005;
+}
+
+.quiz-progress {
+  text-align: center;
+  color: #e8c879;
+  font-size: 14px;
+  margin-bottom: 22px;
+}
+
+.quiz-question {
+  text-align: center;
+  font-family: Georgia, serif;
+  font-size: 25px;
+  line-height: 1.4;
+  color: #fff5dc;
+  margin-bottom: 30px;
+  white-space: pre-line;
+}
+
+.answers {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 15px;
+}
+
+.answer {
+  background: #17365e;
+  border: 1px solid #45658d;
+  border-radius: 12px;
+  padding: 17px 12px;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.answer:hover:not(:disabled) {
+  border-color: #e8c879;
+  background: #254b78;
+}
+
+.answer:disabled {
+  cursor: default;
+  opacity: 1;
+}
+
+.answer.correct {
+  background: #24613f;
+  border-color: #69c58b;
+}
+
+.answer.wrong {
+  background: #713b45;
+  border-color: #d98b91;
+}
+
+.quiz-feedback {
+  text-align: center;
+  min-height: 45px;
+  margin-top: 22px;
+  color: #e8c879;
+  font-size: 17px;
+  line-height: 1.5;
+}
+
+.quiz-next {
+  display: block;
+  margin: 15px auto 0;
+}
+
+.quiz-result { text-align: center; }
+
+.quiz-result h3 {
+  font-family: Georgia, serif;
+  color: #e8c879;
+  font-size: 30px;
+  margin-bottom: 20px;
+}
+
+.quiz-result p {
+  font-size: 19px;
+  line-height: 1.6;
+  margin-bottom: 25px;
+}
+
+.quiz-result .score {
+  color: #e8c879;
+  font-size: 36px;
+  font-weight: bold;
+}
+
+/* МЕМЫ */
+
+.memes-section { background: #0b1d39; }
+
+.meme-carousel {
+  position: relative;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.meme-arrow {
+  position: absolute;
+  z-index: 5;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--gold);
+  border-radius: 50%;
+  background: linear-gradient(135deg, #f1d894, #c89e45);
+  color: #10203b;
+  font-size: 27px;
+  font-weight: bold;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: 0 5px 18px #0006;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.meme-arrow:hover {
+  transform: translateY(-50%) scale(1.08);
+  box-shadow: 0 7px 22px #d5ae5866;
+}
+
+.meme-arrow-left { left: 8px; }
+.meme-arrow-right { right: 8px; }
+
+.memes-grid {
+  display: flex;
+  gap: 22px;
+  max-width: 1100px;
+  margin: 0 auto 35px;
+  padding: 12px 4px 24px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  scrollbar-color: var(--gold) #102442;
+}
+
+.memes-grid::-webkit-scrollbar { height: 9px; }
+
+.memes-grid::-webkit-scrollbar-track {
+  background: #102442;
+  border-radius: 10px;
+}
+
+.memes-grid::-webkit-scrollbar-thumb {
+  background: var(--gold);
+  border-radius: 10px;
+}
+
+.meme-card {
+  flex: 0 0 320px;
+  min-width: 0;
+  height: 460px;
+  perspective: 1100px;
+  scroll-snap-align: start;
+  cursor: pointer;
+  outline: none;
+}
+
+.meme-card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.7s ease;
+  border-radius: 18px;
+}
+
+.meme-card.is-flipped .meme-card-inner,
+.meme-card:focus-visible .meme-card-inner {
+  transform: rotateY(180deg);
+}
+
+.meme-card-front,
+.meme-card-back {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border: 1px solid #d9b85e88;
+  border-radius: 18px;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  box-shadow: 0 10px 25px #0003;
+}
+
+.meme-card-front {
+  background: #08152b;
+}
+
+.meme-card-back {
+  transform: rotateY(180deg);
+  padding: 28px;
+  text-align: center;
+  color: var(--cream);
+  background:
+    radial-gradient(circle at 50% 20%, #294b75, transparent 55%),
+    linear-gradient(145deg, #172e52, #07152e);
+  border-color: var(--gold);
+}
+
+.author-label {
+  color: var(--gold);
+  font-size: 13px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+}
+
+.author-name {
+  font-family: Georgia, serif;
+  font-size: clamp(24px, 3vw, 32px);
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+.meme-image {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: contain;
+  background: #08152b;
+}
+
+.meme-upload {
+  text-align: center;
+  margin-top: 25px;
+}
+
+.meme-upload p {
+  color: #d9e1ef;
+  margin-bottom: 20px;
+  line-height: 1.6;
+}
+
+/* ПРЕДСКАЗАНИЯ */
+
+.predictions-section {
+  background:
+    radial-gradient(circle at center, #1b3156, transparent 60%),
+    #07152e;
+}
+
+.prediction-card {
+  max-width: 680px;
+  margin: auto;
+  padding: 40px 30px;
+  text-align: center;
+  background: linear-gradient(145deg, #172e52, #0b1b35);
+  border: 1px solid #e8c879;
+  border-radius: 24px;
+  box-shadow: 0 12px 35px #0005;
+}
+
+.prediction-icon {
+  font-size: 65px;
+  margin-bottom: 20px;
+}
+
+.prediction-text {
+  font-family: Georgia, serif;
+  font-size: 23px;
+  line-height: 1.55;
+  color: #fff5dc;
+  min-height: 105px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 25px;
+}
+
+.prediction-note {
+  color: #c8d2e2;
+  font-size: 13px;
+  line-height: 1.5;
+  margin-top: 22px;
+}
+
+.prediction-buttons {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+/* ПОДВАЛ */
+
+footer {
+  padding: 35px 20px;
+  text-align: center;
+  color: #b7c4d8;
+  background: #050f20;
+  border-top: 1px solid #d9b85e55;
+  line-height: 1.7;
+}
+
+footer span { color: var(--gold); }
+
+/* АДАПТАЦИЯ */
+
+@media (max-width: 750px) {
+  .mission-grid {
+    grid-template-columns: 1fr;
+    max-width: 430px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .memes-grid { max-width: 100%; }
+  .meme-card { flex-basis: min(320px, calc(100vw - 100px)); }
+  .meme-arrow { width: 38px; height: 38px; font-size: 23px; }
+
+  .quiz-card { padding: 25px 18px; }
+  .answers { grid-template-columns: 1fr; }
+  .quiz-question { font-size: 21px; }
+  .prediction-card { padding: 30px 20px; }
+  .prediction-text { font-size: 20px; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- ГЛАВНЫЙ ЭКРАН -->
+
+<div class="screen active" id="home-screen">
+
+  <header class="hero" id="home">
+    <div class="hero-content">
+      <div class="hero-label">Новогодняя операция</div>
+      <h1>Новогодняя миссия: 2027</h1>
+      <p>
+        Год почти завершён, но самое интересное ещё впереди!
+        Время проверить, насколько хорошо мы знаем друг друга,
+        посмеяться и заглянуть в будущее.
+      </p>
+      <button class="gold-button" onclick="scrollToMissions()">
+        Выбрать активность ✨
+      </button>
+    </div>
+  </header>
+
+  <section id="missions">
+    <h2 class="section-title">Три новогодние миссии</h2>
+    <p class="section-subtitle">
+      Выбирай, с чего начать. Но предупреждаем:
+      выйти отсюда без улыбки будет сложно.
+    </p>
+
+    <div class="missions">
+      <div class="mission-grid">
+
+        <div class="mission-card">
+          <img class="mission-image" src="images/quiz.png" alt="Викторина «Угадай коллегу»">
+          <h3>Угадай коллегу</h3>
+          <p>
+            Проверь свою наблюдательность и узнай,
+            насколько хорошо ты знаешь команду.
+          </p>
+          <button onclick="showScreen('quiz')">
+            Начать викторину →
+          </button>
+        </div>
+
+        <div class="mission-card">
+          <img class="mission-image" src="images/memcat.png" alt="Стена мемов">
+          <h3>Лента мемов</h3>
+          <p>
+            Самые узнаваемые рабочие ситуации,
+            шутки и мемы нашей команды.
+          </p>
+          <button onclick="showScreen('memes')">
+            Посмотреть мемы →
+          </button>
+        </div>
+
+        <div class="mission-card">
+          <img class="mission-image" src="images/magic.png" alt="Предсказания на 2027 год">
+          <h3>Предсказания на 2027</h3>
+          <p>
+            Загляни в будущее. Возможно, звёзды
+            уже подготовили кое-что интересное.
+          </p>
+          <button onclick="showScreen('predictions')">
+            Открыть предсказание →
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>✨ <span>Новогодняя миссия: 2027</span> ✨</p>
+    <p>Создано с теплом, юмором и верой в чудеса.</p>
+  </footer>
+
+</div>
+
+<!-- ЭКРАН ВИКТОРИНЫ -->
+
+<div class="screen" id="quiz-screen">
+
+  <div class="activity-top">
+    <button class="back-button" onclick="showScreen('home')">
+      ← Все активности
+    </button>
+    <div class="activity-brand">
+      НОВОГОДНЯЯ МИССИЯ <span>· 2027</span>
+    </div>
+  </div>
+
+  <section id="quiz">
+    <h2 class="section-title">🕵️ Угадай коллегу</h2>
+    <p class="section-subtitle">
+      Восемь вопросов о нашей команде. Выбирай ответ
+      и проверь, насколько хорошо ты знаешь коллег!
+    </p>
+
+    <div class="quiz-card">
+      <div class="quiz-progress" id="quiz-progress"></div>
+      <div id="quiz-content">
+        <div class="quiz-question" id="quiz-question"></div>
+        <div class="answers" id="quiz-answers"></div>
+        <div class="quiz-feedback" id="quiz-feedback"></div>
+        <button
+          class="gold-button quiz-next"
+          id="quiz-next"
+          style="display:none"
+          onclick="nextQuestion()">
+          Следующий вопрос →
+        </button>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<!-- ЭКРАН МЕМОВ -->
+
+<div class="screen" id="memes-screen">
+
+  <div class="activity-top">
+    <button class="back-button" onclick="showScreen('home')">
+      ← Все активности
+    </button>
+    <div class="activity-brand">
+      НОВОГОДНЯЯ МИССИЯ <span>· 2027</span>
+    </div>
+  </div>
+
+  <section class="memes-section" id="memes">
+    <h2 class="section-title">😂 Лента мемов</h2>
+    <p class="section-subtitle">
+      Добро пожаловать в ленту офисного юмора!
+      Здесь собраны мемы, в которых мы узнаём себя.
+      Прокручивай вправо, чтобы посмотреть все мемы коллег, а также можешь нажать и увидеть кто его прислал.
+    </p>
+
+    <div class="meme-carousel">
+      <button class="meme-arrow meme-arrow-left" id="meme-prev"
+              type="button" aria-label="Предыдущие мемы" title="Предыдущие мемы">‹</button>
+
+    <div class="memes-grid" id="memes-grid" aria-label="Лента мемов">
+
+      <article class="meme-card" role="button" tabindex="0"
+               aria-label="Перевернуть мем 1 и узнать автора">
+        <div class="meme-card-inner">
+          <div class="meme-card-front">
+            <img class="meme-image" src="memes/Халипова Саша.jpg"
+                 alt="Мем 1" loading="lazy">
+          </div>
+          <div class="meme-card-back">
+            <div class="author-name">Халипова Саша</div>
+          </div>
+        </div>
+      </article>
+
+      <article class="meme-card" role="button" tabindex="0"
+               aria-label="Перевернуть мем 2 и узнать автора">
+        <div class="meme-card-inner">
+          <div class="meme-card-front">
+            <img class="meme-image" src="memes/Толчеев Данила.jpg"
+                 alt="Мем 2" loading="lazy">
+          </div>
+          <div class="meme-card-back">
+            <div class="author-name">Толчеев Данила</div>
+          </div>
+        </div>
+      </article>
+
+      <article class="meme-card" role="button" tabindex="0"
+               aria-label="Перевернуть мем 3 и узнать автора">
+        <div class="meme-card-inner">
+          <div class="meme-card-front">
+            <img class="meme-image" src="memes/Петрович Марк.jpg"
+                 alt="Мем 3" loading="lazy">
+          </div>
+          <div class="meme-card-back">
+            <div class="author-name">Петрович Марк</div>
+          </div>
+        </div>
+      </article>
+
+        <article class="meme-card" role="button" tabindex="0"
+               aria-label="Перевернуть мем 4 и узнать автора">
+        <div class="meme-card-inner">
+          <div class="meme-card-front">
+            <img class="meme-image" src="memes/Гайфоля Миша.png"
+                 alt="Мем 4" loading="lazy">
+          </div>
+          <div class="meme-card-back">
+            <div class="author-name">Гайфоля Миша</div>
+          </div>
+        </div>
+      </article>
+
+      <article class="meme-card" role="button" tabindex="0"
+               aria-label="Перевернуть мем 5 и узнать автора">
+        <div class="meme-card-inner">
+          <div class="meme-card-front">
+            <img class="meme-image" src="memes/Шувалов Денис.jpg"
+                 alt="Мем 5" loading="lazy">
+          </div>
+          <div class="meme-card-back">
+            <div class="author-name">Шувалов Денис</div>
+          </div>
+        </div>
+      </article>
+
+      <article class="meme-card" role="button" tabindex="0"
+               aria-label="Перевернуть мем 6 и узнать автора">
+        <div class="meme-card-inner">
+          <div class="meme-card-front">
+            <img class="meme-image" src="memes/Самусева Катя.png"
+                 alt="Мем 6" loading="lazy">
+          </div>
+          <div class="meme-card-back">
+            <div class="author-name">Самусева Катя</div>
+          </div>
+        </div>
+      </article>
+
+      </div>
+
+      <button class="meme-arrow meme-arrow-right" id="meme-next"
+              type="button" aria-label="Следующие мемы" title="Следующие мемы">›</button>
+    </div>
+
+    <div class="meme-upload">
+      <p>
+        Есть мем, который обязательно должен увидеть каждый,
+        но ты не успел его прислать?
+      </p>
+      <p>
+        Присылай его нам — мы выберем лучшие и повесим на нашу доску!
+      </p>
+      <a
+        href="https://ncloud.rtlabs.ru/index.php/apps/forms/s/W63ySma3nxssikpQm4CFajBt"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="gold-button">
+        Отправить свой мем 📸
+      </a>
+    </div>
+  </section>
+
+</div>
+
+<!-- ЭКРАН ПРЕДСКАЗАНИЙ -->
+
+<div class="screen" id="predictions-screen">
+
+  <div class="activity-top">
+    <button class="back-button" onclick="showScreen('home')">
+      ← Все активности
+    </button>
+    <div class="activity-brand">
+      НОВОГОДНЯЯ МИССИЯ <span>· 2027</span>
+    </div>
+  </div>
+
+  <section class="predictions-section" id="predictions">
+    <h2 class="section-title">🔮 Предсказания на 2027 год</h2>
+    <p class="section-subtitle">
+      Звёзды, кажется, что-то знают о твоём будущем.
+      Нажми на кнопку и узнай, что тебя ждёт!
+    </p>
+
+    <div class="prediction-card">
+      <div class="prediction-icon">🔮</div>
+      <div class="prediction-text" id="prediction-text">
+        Твоё предсказание уже ждёт тебя...
+      </div>
+
+      <div class="prediction-buttons">
+        <button
+          class="gold-button"
+          id="new-prediction"
+          onclick="openPrediction()">
+          Открыть предсказание ✨
+        </button>
+
+        <button
+          class="gold-button"
+          id="copy-prediction"
+          onclick="copyPrediction()"
+          style="display:none">
+          Скопировать 📋
+        </button>
+      </div>
+
+      <div class="prediction-note" id="prediction-note">
+        Внимание: предсказание выдаётся один раз.
+        Оно может оказаться подозрительно точным.
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<script>
+
+/* ПЕРЕКЛЮЧЕНИЕ ЭКРАНОВ */
+
+function showScreen(screenName, addHistory = true) {
+  const screenId = screenName + "-screen";
+  const targetScreen = document.getElementById(screenId);
+
+  if (!targetScreen) return;
+
+  document.querySelectorAll(".screen").forEach(screen => {
+    screen.classList.remove("active");
+  });
+
+  targetScreen.classList.add("active");
+
+  if (addHistory) {
+    const newUrl = screenName === "home"
+      ? window.location.pathname + window.location.search
+      : "#" + screenName;
+
+    window.history.pushState(
+      { screen: screenName },
+      "",
+      newUrl
+    );
+  }
+
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function scrollToMissions() {
+  document.getElementById("missions").scrollIntoView({
+    behavior: "smooth"
+  });
+}
+
+window.addEventListener("popstate", () => {
+  const screenName = window.location.hash.replace("#", "") || "home";
+  showScreen(screenName, false);
+});
+
+const initialScreen = window.location.hash.replace("#", "");
+
+if (initialScreen && document.getElementById(initialScreen + "-screen")) {
+  showScreen(initialScreen, false);
+}
+
+/* СНЕЖИНКИ */
+
+function createSnowflakes() {
+  const symbols = ["❄", "❅", "✧", "✦"];
+  const container = document.createElement("div");
+  container.id = "snow-container";
+  document.body.appendChild(container);
+
+  for (let i = 0; i < 35; i++) {
+    const snowflake = document.createElement("div");
+    snowflake.className = "snowflake";
+    snowflake.textContent =
+      symbols[Math.floor(Math.random() * symbols.length)];
+
+    snowflake.style.left = Math.random() * 100 + "vw";
+    snowflake.style.fontSize = (10 + Math.random() * 15) + "px";
+    snowflake.style.animationDuration = (8 + Math.random() * 15) + "s";
+    snowflake.style.animationDelay = (-Math.random() * 20) + "s";
+
+    container.appendChild(snowflake);
+  }
+}
+
+createSnowflakes();
+
+/* ПЕРЕВОРОТ КАРТОЧЕК МЕМОВ */
+
+document.querySelectorAll(".meme-card").forEach(card => {
+  function flipMemeCard() {
+    card.classList.toggle("is-flipped");
+  }
+
+  card.addEventListener("click", flipMemeCard);
+
+  card.addEventListener("keydown", event => {
+    if (event.key === "Enter" || event.key === " ") {
+      event.preventDefault();
+      flipMemeCard();
+    }
+  });
+});
+
+/* СТРЕЛКИ ДЛЯ ПРОКРУТКИ ЛЕНТЫ МЕМОВ */
+
+const memesGrid = document.getElementById("memes-grid");
+const memePrevButton = document.getElementById("meme-prev");
+const memeNextButton = document.getElementById("meme-next");
+
+function scrollMemes(direction) {
+  const firstCard = memesGrid.querySelector(".meme-card");
+  if (!firstCard) return;
+
+  const styles = window.getComputedStyle(memesGrid);
+  const gap = parseFloat(styles.columnGap || styles.gap) || 22;
+  const distance = firstCard.getBoundingClientRect().width + gap;
+
+  memesGrid.scrollBy({ left: direction * distance, behavior: "smooth" });
+}
+
+memePrevButton.addEventListener("click", () => scrollMemes(-1));
+memeNextButton.addEventListener("click", () => scrollMemes(1));
+
+/* ВИКТОРИНА */
+
+const questions = [
+  {
+     question:`О ком идет речь?
+     Приманил(а) лису думая, что это соседский кот`,
+     answers: ["Адреев Миша", "Кабанова Светлана", "Халипова Саша", "Пимонова Милана"],
+    correct: 2
+  },
+  {
+    question: `О ком идет речь?
+    Мой необычный талант, о котором коллеги не догадываются — это умение проводить сложный ретест или писать тест-кейсы, одновременно объясняя ребенку, почему брокколи — это на самом деле "деревья динозавров", а не просто еда. 
+    За каждой решеной задачкой иногда стоит сложная сделка с маленьким человеком за дополнительную серию мультиков`,
+    answers: ["Самусева Катя", "Безелюк Никита", "Малюшин Федя", "Прохорова Лена"],
+    correct: 0
+  },
+  {
+    question: `Кто это может быть? 
+    В этом году развитии ИИ позволило раскрыть мой творческий потенциал в сочинении сатирических и местами даже философских фанфиков и комиксов. Я даже самоиздал небольшой тираж своего сборника! Любимым локальным мЭмом стал мой же персонаж`,
+    answers: ["Малюшин Федя", "Гайволя Миша", "Драгоев Рома", "Кармаев Кирилл"],
+    correct: 1
+  },
+  {
+    question: `Про кого эта история? 
+    Дал задачу на изменение и перемещение первичного ключа в таблице на проде, где 300+ млн записей. Разработчики были немногословны`,
+    answers: ["Шувалов Денис", "Кармаев Кирилл", "Блинникова Наташа", "Пимонова Милана"],
+    correct: 0
+  },
+  {
+    question: `Чья это история?
+    Накануне возвращения в военную академию мы с друзьями решили напоследок покататься по снегу и подрифтить на Lada 2111. В итоге в три часа ночи посадили машину «пузом» в тракторную колею посреди тёмного поля, а потом втроём, полностью грязные, ходили по станице и стучались в калитки в поисках помощи. Спас нас Хаджик на «восьмёрке», который отправил нас к местному мужику с ружьём и Нивой: тот, к счастью, оказался добрым и вытащил нас. Но на этом приключения не закончились — iPhone 5 проложил маршрут домой через другой город, превратив 20 километров пути в 90! В итоге до семи утра мы мыли машину у моей будущей супруги во дворе, поспали полтора часа, и я отправился обратно в академию, отсыпаться уже в поезде`,
+    answers: ["Малюшин Федя", "Муравьев Максим", "Петрович Марк", "Чесноков Дима"],
+    correct: 2
+  }
+];
+
+let currentQuestion = 0;
+let score = 0;
+let answered = false;
+
+function showQuestion() {
+  answered = false;
+
+  const question = questions[currentQuestion];
+
+  document.getElementById("quiz-progress").textContent =
+    `Вопрос ${currentQuestion + 1} из ${questions.length}`;
+
+  document.getElementById("quiz-question").textContent =
+    question.question;
+
+  document.getElementById("quiz-feedback").textContent = "";
+  document.getElementById("quiz-next").style.display = "none";
+
+  const answersContainer = document.getElementById("quiz-answers");
+  answersContainer.innerHTML = "";
+
+  question.answers.forEach((answer, index) => {
+    const button = document.createElement("button");
+    button.className = "answer";
+    button.textContent = answer;
+    button.onclick = () => checkAnswer(index, button);
+    answersContainer.appendChild(button);
+  });
+}
+
+function checkAnswer(selectedIndex, selectedButton) {
+  if (answered) return;
+
+  answered = true;
+
+  const question = questions[currentQuestion];
+  const buttons = document.querySelectorAll(".answer");
+
+  buttons.forEach(button => button.disabled = true);
+
+  if (selectedIndex === question.correct) {
+    score++;
+    selectedButton.classList.add("correct");
+
+    document.getElementById("quiz-feedback").textContent =
+      "🎉 Правильно! Отличная работа!";
+  } else {
+    selectedButton.classList.add("wrong");
+    buttons[question.correct].classList.add("correct");
+
+    document.getElementById("quiz-feedback").textContent =
+      "Не совсем! Правильный ответ: " +
+      question.answers[question.correct];
+  }
+
+  const nextButton = document.getElementById("quiz-next");
+  nextButton.style.display = "block";
+
+  if (currentQuestion === questions.length - 1) {
+    nextButton.textContent = "Узнать результат →";
+  }
+}
+
+function nextQuestion() {
+  currentQuestion++;
+
+  if (currentQuestion < questions.length) {
+    showQuestion();
+  } else {
+    showQuizResult();
+  }
+}
+
+function showQuizResult() {
+  document.getElementById("quiz-progress").textContent =
+    "Миссия завершена!";
+
+  let message = "";
+
+  if (score === 5) {
+    message = "Ты настоящий эксперт по коллегам! Кажется, ты знаешь всё.";
+  } else if (score >= 3) {
+    message = "Отличный результат! Ты хорошо знаешь нашу команду.";
+  } else {
+    message = "Есть повод познакомиться с коллегами поближе!";
+  }
+
+  document.getElementById("quiz-content").innerHTML = `
+    <div class="quiz-result">
+      <h3>🎄 Викторина завершена!</h3>
+      <p>Твой результат:</p>
+      <div class="score">${score} из ${questions.length}</div>
+      <p>${message}</p>
+      <button class="gold-button" onclick="restartQuiz()">
+        Пройти ещё раз ↻
+      </button>
+    </div>
+  `;
+}
+
+function restartQuiz() {
+  currentQuestion = 0;
+  score = 0;
+  answered = false;
+
+  document.getElementById("quiz-content").innerHTML = `
+    <div class="quiz-question" id="quiz-question"></div>
+    <div class="answers" id="quiz-answers"></div>
+    <div class="quiz-feedback" id="quiz-feedback"></div>
+    <button
+      class="gold-button quiz-next"
+      id="quiz-next"
+      style="display:none"
+      onclick="nextQuestion()">
+      Следующий вопрос →
+    </button>
+  `;
+
+  showQuestion();
+}
+
+/* ВАЖНО: ЗАПУСК ПЕРВОГО ВОПРОСА */
+
+showQuestion();
+
+/* ПРЕДСКАЗАНИЯ */
+
+const predictions = [
+  "В 2027 году ты наконец-то услышишь: «Эту задачу можно не делать». Звёзды уже работают над этим.",
+  "Тебя ждёт повышение. Как минимум — повышение настроения в пятницу.",
+  "В ближайшее время тебя ждёт неожиданная встреча. Скорее всего, в календаре.",
+  "Твой финансовый гороскоп благоприятен: премия уже где-то существует.",
+  "В новом году ты научишься закрывать ноутбук без чувства вины.",
+  "Однажды ты зайдёшь на встречу, а там отмена. Это будет твой звёздный час.",
+  "Вселенная приготовила тебе много путешествий. Как минимум — между переговорками.",
+  "Твои идеи будут услышаны. Даже если ты скажешь их в конце созвона.",
+  "Тебя ждёт карьерный рост. Возможно, до человека, который знает пароль от принтера.",
+  "В новом году количество хороших новостей превысит количество сообщений «есть минутка?»",
+  "Скоро ты найдёшь идеальный баланс между работой и жизнью. Но сначала закончится квартал.",
+  "Тебе улыбнётся удача. Особенно если ты вовремя отправишь отчёт.",
+  "В 2027 году ты станешь экспертом по коротким встречам. Даже если они снова продлятся час.",
+  "Однажды ты откроешь почту и не найдёшь ни одного срочного письма. Не моргай — это редкое явление.",
+  "Звёзды обещают тебе много новых возможностей. Некоторые даже будут без дополнительной таблицы.",
+  "Тебя ждёт приятный сюрприз: кто-то другой сам предложит взять задачу на себя.",
+  "В новом году ты обязательно найдёшь то, что искал(а). И, возможно, даже вспомнишь, зачем открыл(а) эту вкладку.",
+  "Твоё терпение будет вознаграждено. Возможно, даже без фразы «вернёмся к этому вопросу».",
+  "В 2027 году ты освоишь магию: будешь выходить из рабочего чата и не проверять его пять минут.",
+  "Скоро наступит день, когда все согласуют документ с первого раза. Готовься — это будет исторический момент."
+];
+
+const predictionStorageKey = "newYearPrediction2027";
+function displaySavedPrediction() {
+  const savedPrediction = localStorage.getItem(predictionStorageKey);
+
+  if (savedPrediction) {
+    document.getElementById("prediction-text").textContent =
+      savedPrediction;
+
+    document.getElementById("new-prediction").disabled = true;
+    document.getElementById("new-prediction").textContent =
+      "Предсказание уже открыто ✓";
+
+    document.getElementById("copy-prediction").style.display =
+      "inline-block";
+
+    document.getElementById("prediction-note").textContent =
+      "Это твоё предсказание на 2027 год.";
+  }
+}
+
+function openPrediction() {
+  const savedPrediction = localStorage.getItem(predictionStorageKey);
+
+  if (savedPrediction) {
+    displaySavedPrediction();
+    return;
+  }
+
+  const randomIndex = Math.floor(Math.random() * predictions.length);
+  const prediction = predictions[randomIndex];
+
+  localStorage.setItem(predictionStorageKey, prediction);
+  displaySavedPrediction();
+}
+
+async function copyPrediction() {
+  const prediction = localStorage.getItem(predictionStorageKey);
+
+  if (!prediction) return;
+
+  try {
+    await navigator.clipboard.writeText(prediction);
+
+    document.getElementById("copy-prediction").textContent =
+      "Скопировано ✓";
+
+    setTimeout(() => {
+      document.getElementById("copy-prediction").textContent =
+        "Скопировать 📋";
+    }, 2000);
+
+  } catch (error) {
+    alert("Не удалось скопировать автоматически. Выдели текст и скопируй вручную.");
+  }
+}
+
+displaySavedPrediction();
+
+</script>
+
+</body>
+</html>
